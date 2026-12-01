@@ -44,6 +44,10 @@ h1:focus,h2[tabindex="-1"]:focus{outline:none}
 .noscript{margin:40px}
 .wrap,.mast-inner,.footer>div{width:min(100%,var(--max));margin-inline:auto;padding-inline:var(--gutter)}
 .masthead,.footer{position:relative}
+body:not([data-screen='cover']) .masthead{position:sticky;top:0;z-index:5;background:var(--paper)}
+body.dark .masthead{background:var(--night)}
+.mast-actions{display:flex;align-items:center;justify-content:flex-end;gap:14px}
+.brand{text-decoration:none;justify-self:start}
 .masthead::after,.footer::before{content:"";position:absolute;left:max(var(--gutter),calc((100% - var(--max)) / 2 + var(--gutter)));right:max(var(--gutter),calc((100% - var(--max)) / 2 + var(--gutter)));height:1px;background:var(--line)}
 .masthead::after{bottom:0}
 .footer::before{top:0}
@@ -328,4 +332,10 @@ dialog .eyebrow{color:#525c76}
 @media(max-width:370px){
   .zoom-top{flex-wrap:wrap;align-items:flex-start;gap:8px}
   .zoom-tools .button{min-height:44px}
+}
+
+@media(max-width:740px){
+  body:not([data-screen='cover']) .mast-inner{grid-template-columns:1fr auto;gap:3px 8px;padding-block:6px}
+  .mast-actions{grid-column:-2;grid-row:1}
+  body:not([data-screen='cover']) .step-nav{grid-column:1/-1;grid-row:2;justify-self:start;padding-bottom:4px}
 }

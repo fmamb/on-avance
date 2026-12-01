@@ -15,7 +15,7 @@ const button = (label, action, options = {}) => '<button type="button" class="bu
   (options.disabled ? ' disabled' : '') + '>' + escape(label) + '</button>';
 const actions = (...items) => '<div class="actions">' + items.join('') + '</div>';
 const title = (text, className = '') => '<h1 id="page-title" tabindex="-1" class="' + className + '">' + escape(text) + '</h1>';
-const logo = '<span class="brand"><img src="./assets/ootb.svg" alt="Out of the Box" width="34" height="34"><span aria-hidden="true">OUT OF<br>THE BOX</span></span>';
+const logo = '<a class="brand" href="' + edition.website + '"><img src="./assets/ootb.svg" alt="Out of the Box" width="34" height="34"><span aria-hidden="true">OUT OF<br>THE BOX</span></a>';
 const sectionLabel = label => '<p class="eyebrow">' + escape(label) + '</p>';
 let state = restore();
 let stopStream;
@@ -67,7 +67,8 @@ function progress() {
 
 function header() {
   return '<header class="masthead"><div class="mast-inner">' + logo + progress() +
-    '<button class="about-trigger" type="button" data-action="about">À propos</button></div></header>';
+    '<div class="mast-actions">' + (state.screen === 'cover' ? '' : '<button class="about-trigger" type="button" data-action="replay">Recommencer</button>') +
+    '<button class="about-trigger" type="button" data-action="about">À propos</button></div></div></header>';
 }
 
 function footer() {
